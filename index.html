@@ -1,157 +1,1298 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دانشیار | مرجع آموزش و ابزارهای هوشمند</title>
-    <!-- فونت زیبای وزیرمتن -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-    <link rel="stylesheet" href="style.css">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+    <title>دانشیار | آموزش، دانش و ابزارهای کاربردی</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f7fafc;
+            color: #172b3d;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================
+           نوار بالایی
+        ========================= */
+
+        .topbar {
+            background: #09263d;
+            color: white;
+            min-height: 45px;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* =========================
+           منوی اصلی
+        ========================= */
+
+        .navbar {
+            background: white;
+            min-height: 82px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#0875c9,#0ca6c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 23px;
+            color: #0a4774;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: #718294;
+        }
+
+        .menu {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .menu a {
+            color: #23384c;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu a:hover,
+        .menu .active {
+            background: #0875c9;
+            color: white;
+        }
+
+        /* =========================
+           هیرو
+        ========================= */
+
+        .hero {
+            min-height: 440px;
+            padding: 60px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 30%, #ffffff 0, transparent 25%),
+                linear-gradient(110deg,#d9efff,#edf8ff,#c8e7f8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.35);
+            left: -180px;
+            bottom: -280px;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #0875c9;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            font-size: 44px;
+            color: #073f6e;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #49677d;
+            margin-bottom: 25px;
+            max-width: 650px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #ffc21c;
+            color: #16283a;
+            padding: 13px 27px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 7px 18px rgba(160,110,0,.18);
+        }
+
+
+.hero-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           مزایا
+        ========================= */
+
+        .benefits {
+            background: white;
+            padding: 20px 6%;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+        }
+
+        .benefit {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+        }
+
+        .benefit strong {
+            display: block;
+            color: #173d5a;
+        }
+
+        .benefit span {
+            display: block;
+            font-size: 12px;
+            color: #788a99;
+        }
+
+        /* =========================
+           بخش عمومی
+        ========================= */
+
+        .section {
+            padding: 45px 6%;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            color: #123d5c;
+            font-size: 25px;
+        }
+
+        .section-title a {
+            color: #0875c9;
+            font-weight: bold;
+        }
+
+        /* =========================
+           دسته بندی ها
+        ========================= */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(6,1fr);
+            gap: 15px;
+        }
+
+        .category {
+            min-height: 125px;
+            padding: 18px 10px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(24,60,90,.08);
+            transition: .2s;
+        }
+
+        .category:hover {
+            transform: translateY(-4px);
+        }
+
+        .category-icon {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .category strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        /* =========================
+           حسابداری - بخش ویژه
+        ========================= */
+
+        .accounting-section {
+            margin: 5px 6% 45px;
+            border-radius: 25px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            background:
+                linear-gradient(120deg,#062d4a,#075b7d);
+            color: white;
+            box-shadow: 0 15px 40px rgba(4,52,79,.25);
+        }
+
+        .accounting-visual {
+            min-height: 380px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at center,#1d91b9,#062d4a 68%);
+        }
+
+        .accounting-screen {
+            width: 82%;
+            background: #f7fbff;
+            border-radius: 18px;
+            padding: 16px;
+            transform: rotate(-3deg);
+            box-shadow: 0 25px 55px rgba(0,0,0,.4);
+        }
+
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            color: #07577e;
+            font-size: 11px;
+            font-weight: bold;
+            border-bottom: 1px solid #dce8ef;
+            padding-bottom: 9px;
+        }
+
+        .screen-cards {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .screen-card {
+            background: #e6f3fa;
+            padding: 10px 5px;
+            border-radius: 8px;
+            height: 55px;
+        }
+
+        .screen-card b {
+            display: block;
+            height: 7px;
+            width: 55%;
+            background: #1594c5;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+
+.screen-chart {
+            height: 120px;
+            margin-top: 12px;
+            border-radius: 10px;
+            background:
+                linear-gradient(155deg,
+                transparent 0 25%,
+                #19a77b 26% 29%,
+                transparent 30% 48%,
+                #1686bd 49% 52%,
+                transparent 53%);
+            border-bottom: 1px solid #d5e4ec;
+        }
+
+        .screen-lines {
+            margin-top: 10px;
+        }
+
+        .screen-lines span {
+            display: block;
+            height: 6px;
+            margin: 7px 0;
+            border-radius: 5px;
+            background: #dce8ef;
+        }
+
+        .accounting-content {
+            padding: 50px;
+        }
+
+        .accounting-badge {
+            display: inline-block;
+            color: #65e9a1;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .accounting-content h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .accounting-content p {
+            color: #d9eaf3;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .accounting-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 20px 0;
+        }
+
+        .accounting-features span {
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .accounting-button {
+            display: inline-block;
+            background: #20c778;
+            color: white;
+            padding: 13px 23px;
+            border-radius: 28px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .accounting-button:hover {
+            background: #17b76c;
+        }
+
+        /* =========================
+           دوره ها
+        ========================= */
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 18px;
+        }
+
+        .course {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(24,60,90,.08);
+        }
+
+        .course-image {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: white;
+        }
+
+        .forest {
+            background: linear-gradient(135deg,#1b6039,#9bc96d);
+        }
+
+        .camera {
+            background: linear-gradient(135deg,#303030,#bba06a);
+        }
+
+        .programming {
+            background: linear-gradient(135deg,#1a668a,#e2c13c);
+        }
+
+        .finance {
+            background: linear-gradient(135deg,#071d3b,#1da87a);
+        }
+
+        .course-body {
+            padding: 15px;
+        }
+
+        .course-body h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .course-meta {
+            color: #758697;
+            font-size: 12px;
+        }
+
+        /* =========================
+           خبرنامه
+        ========================= */
+
+        .newsletter {
+            margin: 10px 6% 35px;
+            padding: 22px 28px;
+            border-radius: 17px;
+            background: linear-gradient(100deg,#0b4d83,#0876c9);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .newsletter-icon {
+            font-size: 30px;
+        }
+
+        .newsletter input {
+            margin-right: auto;
+            min-width: 280px;
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .newsletter button {
+            border: 0;
+            padding: 11px 22px;
+            border-radius: 25px;
+            background: #ffc21c;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* =========================
+           فوتر
+        ========================= */
+
+
+footer {
+            background: #09263d;
+            color: white;
+            padding: 30px 6%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #9db0bf;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            font-size: 11px;
+        }
+
+        /* =========================
+           موبایل
+        ========================= */
+
+        @media(max-width:900px){
+
+            .menu {
+                display: none;
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 45px 7%;
+            }
+
+            .hero h2 {
+                font-size: 33px;
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .categories {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .accounting-section {
+                grid-template-columns: 1fr;
+                margin: 10px 3% 35px;
+            }
+
+            .accounting-content {
+                padding: 30px;
+            }
+
+            .accounting-content h2 {
+                font-size: 28px;
+            }
+
+            .courses {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .newsletter {
+                flex-wrap: wrap;
+            }
+
+            .newsletter input {
+                width: 100%;
+                min-width: 100%;
+                margin-right: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width:500px){
+
+            .topbar {
+                font-size: 10px;
+            }
+
+            .logo-text h1 {
+                font-size: 19px;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .categories {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+
+            .accounting-visual {
+                min-height: 280px;
+                padding: 20px;
+            }
+
+            .accounting-screen {
+                width: 95%;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
 
-    <!-- هدر سایت -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <h1>دانشیار</h1>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#home" class="active">صفحه اصلی</a></li>
-                    <li><a href="#accounting">حسابداری</a></li>
-                    <li><a href="#photography">عکاسی</a></li>
-                    <li><a href="#computer">کامپیوتر و برنامه‌نویسی</a></li>
-                    <li><a href="#business">کسب و کار</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- بخش معرفی -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h2>به دنیای دانش‌یار خوش آمدید</h2>
-            <p>آموزش‌های تخصصی و ابزارهای هوشمند برای رشد شما در حوزه‌های حسابداری، عکاسی، کامپیوتر و کسب و کار.</p>
-        </div>
-    </section>
+<!-- =========================
+     نوار بالا
+========================= -->
 
-    <!-- بخش دسته‌بندی‌ها -->
-    <section class="categories">
-        <h2 class="section-title">دسته‌بندی‌های آموزشی</h2>
-        <div class="grid-container">
-            <div class="card">
-                <h3>حسابداری</h3>
-                <p>آموزش اصول، صورت‌های مالی و نرم‌افزارها</p>
-                <button onclick="openApp()">ورود به اپلیکیشن حسابداری</button>
-            </div>
-            <div class="card">
-                <h3>عکاسی</h3>
-                <p>تکنیک‌های عکاسی، نورپردازی و ویرایش</p>
-            </div>
-            <div class="card">
-                <h3>کامپیوتر و برنامه‌نویسی</h3>
-                <p>مهارت‌های ICDL و زبان‌های برنامه‌نویسی</p>
-            </div>
-            <div class="card">
-                <h3>کسب و کار</h3>
-                <p>مدیریت، بازاریابی و کارآفرینی</p>
-            </div>
-        </div>
-    </section>
+<div class="topbar">
 
-    <!-- مکان اپلیکیشن حسابداری (فعلاً مخفی است) -->
-    <section id="accounting-app" style="display: none;">
-        <h2 class="section-title">اپلیکیشن تولید و تحلیل صورت‌های مالی</h2>
-        <div class="app-container">
-            <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-    <h2 style="color: #2c3e50; margin-bottom: 20px; text-align: center;">فرم ورود اطلاعات شرکت</h2>
-    
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-        <div>
-            <label style="display: block; margin-bottom: 5px;">نام شرکت:</label>
-            <input type="text" id="companyName" placeholder="مثال: شرکت نمونه" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+    <span>
+        🌱 یادگیری، مسیر پیشرفت است
+    </span>
+
+    <span>
+        جستجو در سایت　|　ورود / ثبت نام
+    </span>
+
+</div>
+
+
+<!-- =========================
+     منوی اصلی
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo-area">
+
+        <div class="logo-icon">
+            🎓
         </div>
-        <div>
-            <label style="display: block; margin-bottom: 5px;">سال مالی:</label>
-            <input type="text" id="fiscalYear" placeholder="مثال: ۱۴۰۲" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <div class="logo-text">
+
+            <h1>
+                دانشیار
+            </h1>
+
+            <span>
+                بیاموز، پیشرفت کن
+            </span>
+
         </div>
+
     </div>
 
-    <h3 style="color: #3498db; margin-bottom: 10px;">اطلاعات پایه (جهت تست)</h3>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
-        <div>
-            <label style="display: block; margin-bottom: 5px;">دارایی جاری:</label>
-            <input type="number" id="currentAssets" value="50000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-        </div>
-        <div>
-            <label style="display: block; margin-bottom: 5px;">بدهی جاری:</label>
-            <input type="number" id="currentLiabilities" value="20000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-        </div>
-        <div>
-            <label style="display: block; margin-bottom: 5px;">سود خالص:</label>
-            <input type="number" id="netIncome" value="15000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-        </div>
+
+    <div class="menu">
+
+        <a
+            href="#home"
+            class="active">
+            صفحه اصلی
+        </a>
+
+        <a href="#courses">
+            دوره‌ها
+        </a>
+
+        <a href="#accounting">
+            حسابداری
+        </a>
+
+        <a href="#articles">
+            آموزش‌ها
+        </a>
+
+        <a href="#about">
+            درباره ما
+        </a>
+
+        <a href="#contact">
+            تماس با ما
+        </a>
+
     </div>
 
-    <button onclick="calculateFinancials()" style="background-color: #27ae60; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; font-family: 'Vazirmatn', sans-serif;">
-        محاسبه و تولید صورت‌های مالی
+</nav>
+
+
+<!-- =========================
+     بخش اصلی
+========================= -->
+
+<header
+    id="home"
+    class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            آموزش کاربردی و مهارت‌محور
+        </span>
+
+        <h2>
+            آموزش، کلید موفقیت شماست
+        </h2>
+
+
+<p>
+            با آموزش‌های کاربردی، ابزارهای آموزشی
+            و مطالب تخصصی، مهارت‌های جدید یاد بگیرید
+            و قدم‌به‌قدم پیشرفت کنید.
+        </p>
+
+        <a
+            class="hero-button"
+            href="#courses">
+
+            شروع یادگیری
+            ▶
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     مزایا
+========================= -->
+
+<section class="benefits">
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            ⚡
+        </div>
+
+        <strong>
+            یادگیری آسان
+        </strong>
+
+        <span>
+            آموزش ساده و کاربردی
+        </span>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            ▶️
+        </div>
+
+        <strong>
+            دسترسی دائمی
+        </strong>
+
+        <span>
+            در هر زمان و هر مکان
+        </span>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            🧰
+        </div>
+
+        <strong>
+            ابزارهای آموزشی
+        </strong>
+
+        <span>
+            ابزارهای کاربردی آنلاین
+        </span>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            🎧
+        </div>
+
+        <strong>
+            پشتیبانی
+        </strong>
+
+        <span>
+            راهنمایی در مسیر یادگیری
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     دسته بندی
+========================= -->
+
+<section
+    id="courses"
+    class="section">
+
+    <div class="section-title">
+
+        <h2>
+            دسته‌بندی آموزش‌ها
+        </h2>
+
+        <a href="#">
+            مشاهده همه ←
+        </a>
+
+    </div>
+
+
+    <div class="categories">
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                📚
+            </div>
+
+            <strong>
+                علوم و دانش عمومی
+            </strong>
+
+        </div>
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                🌿
+            </div>
+
+            <strong>
+                طبیعت و محیط زیست
+            </strong>
+
+        </div>
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                📷
+            </div>
+
+            <strong>
+                عکاسی و تولید محتوا
+            </strong>
+
+        </div>
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                💻
+            </div>
+
+            <strong>
+                کامپیوتر و برنامه‌نویسی
+            </strong>
+
+        </div>
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                📈
+            </div>
+
+            <strong>
+                بورس و سرمایه‌گذاری
+            </strong>
+
+        </div>
+
+
+        <div class="category">
+
+            <div class="category-icon">
+                🧾
+            </div>
+
+            <strong>
+                حسابداری و مالی
+            </strong>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     حسابداری
+========================= -->
+
+<section
+    id="accounting"
+    class="accounting-section">
+
+
+    <!-- تصویر جذاب حسابداری -->
+
+    <div class="accounting-visual">
+
+        <div class="accounting-screen">
+
+            <div class="screen-header">
+
+                <span>
+                    DANESHYAR ACCOUNTING
+                </span>
+
+                <span>
+                    ۱۴۰۵
+                </span>
+
+            </div>
+
+
+            <div class="screen-cards">
+
+                <div class="screen-card">
+                    <b></b>
+                    سود خالص
+                </div>
+
+                <div class="screen-card">
+                    <b></b>
+                    دارایی
+                </div>
+
+                <div class="screen-card">
+                    <b></b>
+                    وجه نقد
+                </div>
+
+            </div>
+
+
+            <div class="screen-chart">
+            </div>
+
+
+            <div class="screen-lines">
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+
+</div>
+
+        </div>
+
+    </div>
+
+
+    <!-- متن حسابداری -->
+
+    <div class="accounting-content">
+
+        <span class="accounting-badge">
+            ⭐ بخش ویژه دانشیار
+        </span>
+
+        <h2>
+            اپلیکیشن حسابداری دانشیار
+        </h2>
+
+        <p>
+
+            یک محیط کاربردی برای ثبت و تحلیل
+            اطلاعات مالی شرکت فرضی؛
+            صورت‌های مالی را تولید کنید،
+            نسبت‌های مالی را محاسبه کنید
+            و مغایرت‌های احتمالی را شناسایی کنید.
+
+        </p>
+
+
+        <div class="accounting-features">
+
+            <span>
+                ✓ صورت سود و زیان
+            </span>
+
+            <span>
+                ✓ ترازنامه
+            </span>
+
+            <span>
+                ✓ جریان وجوه نقد
+            </span>
+
+            <span>
+                ✓ حقوق مالکانه
+            </span>
+
+            <span>
+                ✓ نسبت‌های مالی
+            </span>
+
+            <span>
+                ✓ کنترل مغایرت
+            </span>
+
+            <span>
+                ✓ ثبت اصلاحی
+            </span>
+
+            <span>
+                ✓ خروجی Excel
+            </span>
+
+        </div>
+
+
+        <a
+            href="accounting.html"
+            class="accounting-button">
+
+            ورود به اپلیکیشن حسابداری
+            ←
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     دوره ها
+========================= -->
+
+<section
+    id="articles"
+    class="section">
+
+    <div class="section-title">
+
+        <h2>
+            جدیدترین آموزش‌ها
+        </h2>
+
+        <a href="#">
+            مشاهده همه ←
+        </a>
+
+    </div>
+
+
+    <div class="courses">
+
+
+        <article class="course">
+
+            <div class="course-image forest">
+                🌳
+            </div>
+
+            <div class="course-body">
+
+                <h3>
+                    آشنایی با جنگل و طبیعت
+                </h3>
+
+                <div class="course-meta">
+                    رایگان | ۲ ساعت
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="course">
+
+            <div class="course-image camera">
+                📷
+            </div>
+
+            <div class="course-body">
+
+                <h3>
+                    عکاسی حرفه‌ای
+                </h3>
+
+                <div class="course-meta">
+                    رایگان | ۳ ساعت
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="course">
+
+            <div class="course-image programming">
+                💻
+            </div>
+
+            <div class="course-body">
+
+                <h3>
+                    برنامه‌نویسی از صفر
+                </h3>
+
+                <div class="course-meta">
+                    رایگان | ۸ ساعت
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="course">
+
+            <div class="course-image finance">
+                📊
+            </div>
+
+            <div class="course-body">
+
+                <h3>
+                    کارگزاری در بورس چیست؟
+                </h3>
+
+                <div class="course-meta">
+                    رایگان | ۱ ساعت
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     خبرنامه
+========================= -->
+
+<section class="newsletter">
+
+    <div class="newsletter-icon">
+        ✈️
+    </div>
+
+    <strong>
+        برای دریافت جدیدترین آموزش‌ها
+        در خبرنامه عضو شوید
+    </strong>
+
+    <input
+        type="email"
+        placeholder="ایمیل خود را وارد کنید...">
+
+    <button>
+        عضویت
     </button>
 
-    <!-- اینجا نتیجه نمایش داده می‌شود -->
-    <div id="resultsArea" style="margin-top: 20px;"></div>
-</div>
-        </div>
-    </section>
-
-    <!-- فوتر (پاورقی) -->
-    <footer>
-        <p>تمامی حقوق برای سایت آموزشی دانش‌یار محفوظ است. © 2024</p>
-    </footer>
-
-    <script src="app.js"></script>
-<!-- ================= بخش اپلیکیشن حسابداری ================= -->
-<section id="accounting-app" style="display: none; padding: 20px; max-width: 1200px; margin: 0 auto;">
-    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-        <h2 style="color: #2c3e50; margin-bottom: 20px; text-align: center;">فرم ورود اطلاعات شرکت</h2>
-        
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
-            <div>
-                <label style="display: block; margin-bottom: 5px;">نام شرکت:</label>
-                <input type="text" id="companyName" placeholder="مثال: شرکت نمونه" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 5px;">سال مالی:</label>
-                <input type="text" id="fiscalYear" placeholder="مثال: ۱۴۰۲" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-            </div>
-        </div>
-
-        <h3 style="color: #3498db; margin-bottom: 10px;">اطلاعات پایه (جهت تست)</h3>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
-            <div>
-                <label style="display: block; margin-bottom: 5px;">دارایی جاری (موجودی نقد، حساب‌های دریافتنی):</label>
-                <input type="number" id="currentAssets" value="50000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 5px;">بدهی جاری (حساب‌های پرداختنی):</label>
-                <input type="number" id="currentLiabilities" value="20000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 5px;">سود خالص:</label>
-                <input type="number" id="netIncome" value="15000000" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
-            </div>
-        </div>
-
-        <button onclick="calculateFinancials()" style="background-color: #27ae60; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; font-family: 'Vazirmatn', sans-serif;">
-            محاسبه و تولید صورت‌های مالی
-        </button>
-<button onclick="exportToExcel()" style="background-color: #2980b9; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; font-family: 'Vazirmatn', sans-serif; margin-top: 10px;">
-    📊 دانلود فایل اکسل (شامل داده‌های خام و نتایج)
-</button>
-        <!-- اینجا نتیجه نمایش داده می‌شود -->
-        <div id="resultsArea" style="margin-top: 20px;"></div>
-    </div>
 </section>
+
+
+<!-- =========================
+     فوتر
+========================= -->
+
+<footer
+    id="contact">
+
+    <div class="footer-content">
+
+
+        <div>
+
+            <div class="footer-brand">
+                🎓 دانشیار
+            </div>
+
+            <div>
+                آموزش، دانش و ابزارهای کاربردی
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                دسترسی سریع
+            </strong>
+
+            <br>
+
+
+صفحه اصلی　|
+            دوره‌ها　|
+            آموزش‌ها　|
+            حسابداری
+
+        </div>
+
+
+        <div
+            id="about">
+
+            <strong>
+                درباره دانشیار
+            </strong>
+
+            <br>
+
+            بستری برای یادگیری و
+            استفاده از ابزارهای آموزشی
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © تمامی حقوق برای دانشیار محفوظ است.
+
+    </div>
+
+</footer>
+
+
 </body>
+
 </html>
