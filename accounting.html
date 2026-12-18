@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>اپلیکیشن حسابداری دانشیار</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f4f7fb;
+color:#14243a;
+}
+
+.header{
+background:#0b3557;
+color:white;
+padding:18px 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.header h1{
+margin:0;
+font-size:22px;
+}
+
+.header a{
+color:white;
+text-decoration:none;
+background:#0874c9;
+padding:9px 16px;
+border-radius:8px;
+}
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:18px;
+}
+
+.toolbar{
+background:white;
+padding:16px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 3px 15px #1235 10%;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.toolbar label{
+font-size:13px;
+font-weight:bold;
+}
+
+.toolbar input,
+.toolbar select{
+padding:10px;
+border:1px solid #ccd7e1;
+border-radius:8px;
+margin-right:5px;
+}
+
+button{
+border:0;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-family:inherit;
+}
+
+.primary{
+background:#0874c9;
+color:white;
+}
+
+.green{
+background:#12a76a;
+color:white;
+}
+
+.red{
+background:#c0392b;
+color:white;
+}
+
+.gray{
+background:#e8eef4;
+color:#173b5b;
+}
+
+.tabs{
+display:flex;
+gap:7px;
+overflow:auto;
+margin-bottom:15px;
+}
+
+.tabs button{
+white-space:nowrap;
+background:#dfeaf3;
+color:#173b5b;
+}
+
+.tabs button.active{
+background:#0874c9;
+color:white;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:18px;
+margin-bottom:15px;
+box-shadow:0 3px 15px #1235 10%;
+}
+
+.card h2{
+margin-top:0;
+color:#0a4d7b;
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+.metric{
+background:#edf6fc;
+border-radius:13px;
+padding:17px;
+}
+
+.metric span{
+font-size:13px;
+color:#607386;
+}
+
+.metric strong{
+display:block;
+font-size:20px;
+margin-top:8px;
+color:#075b91;
+}
+
+.table-container{
+overflow:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:750px;
+}
+
+th,
+td{
+padding:10px;
+border-bottom:1px solid #e5ebf0;
+text-align:right;
+}
+
+th{
+background:#eef4f8;
+color:#173b5b;
+}
+
+td input,
+td select{
+width:100%;
+padding:7px;
+border:1px solid #d5dee6;
+border-radius:6px;
+}
+
+.good{
+color:#07804e;
+font-weight:bold;
+}
+
+.warning{
+color:#bd7800;
+font-weight:bold;
+}
+
+.bad{
+color:#c0392b;
+font-weight:bold;
+}
+
+.statement{
+max-width:900px;
+margin:auto;
+}
+
+.statement table{
+min-width:500px;
+}
+
+.total{
+font-weight:bold;
+background:#eef5f9;
+}
+
+.notice{
+padding:13px;
+border-radius:10px;
+background:#fff7d9;
+border-right:4px solid #d59b00;
+margin-top:12px;
+}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:12px;
+}
+
+@media(max-width:750px){
+
+.header{
+padding:14px;
+}
+
+.header h1{
+font-size:17px;
+}
+
+.container{
+padding:9px;
+}
+
+.metrics{
+grid-template-columns:1fr 1fr;
+}
+
+.toolbar{
+display:block;
+}
+
+.toolbar label{
+display:block;
+margin-bottom:9px;
+}
+
+.toolbar input{
+width:100%;
+margin:4px 0;
+}
+
+.toolbar button{
+margin:3px;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+<h1>
+دانشیار | اپلیکیشن حسابداری
+</h1>
+
+<a href="index.html">
+بازگشت به سایت
+</a>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- تنظیمات شرکت -->
+
+<section class="toolbar">
+
+<label>
+نام شرکت
+<input
+id="companyName"
+value="ققنوس"
+onchange="updateCompany()">
+</label>
+
+<label>
+سال مالی
+<input
+id="financialYear"
+value="1405"
+onchange="updateCompany()">
+</label>
+
+<button
+class="primary"
+onclick="addTransaction()">
++ ثبت تراکنش
+</button>
+
+<button
+class="green"
+onclick="recalculate()">
+محاسبه مجدد
+</button>
+
+<button
+class="gray"
+onclick="exportExcel()">
+خروجی Excel
+</button>
+
+</section>
+
+
+<!-- منوی بخش ها -->
+
+<nav class="tabs">
+
+<button
+class="active"
+onclick="openPage('dashboard',this)">
+داشبورد
+</button>
+
+<button
+onclick="openPage('raw',this)">
+داده‌های خام
+</button>
+
+<button
+onclick="openPage('income',this)">
+صورت سود و زیان
+</button>
+
+<button
+onclick="openPage('balance',this)">
+ترازنامه
+</button>
+
+<button
+onclick="openPage('cash',this)">
+جریان وجوه نقد
+</button>
