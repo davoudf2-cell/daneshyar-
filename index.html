@@ -1292,6 +1292,2022 @@ footer {
 
 </footer>
 
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>اپلیکیشن حسابداری دانشیار</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f4f7fb;
+color:#14243a;
+}
+
+.header{
+background:#0b3557;
+color:white;
+padding:18px 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.header h1{
+margin:0;
+font-size:22px;
+}
+
+.header a{
+color:white;
+text-decoration:none;
+background:#0874c9;
+padding:9px 16px;
+border-radius:8px;
+}
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:18px;
+}
+
+.toolbar{
+background:white;
+padding:16px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 3px 15px #1235 10%;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.toolbar label{
+font-size:13px;
+font-weight:bold;
+}
+
+.toolbar input,
+.toolbar select{
+padding:10px;
+border:1px solid #ccd7e1;
+border-radius:8px;
+margin-right:5px;
+}
+
+button{
+border:0;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-family:inherit;
+}
+
+.primary{
+background:#0874c9;
+color:white;
+}
+
+.green{
+background:#12a76a;
+color:white;
+}
+
+.red{
+background:#c0392b;
+color:white;
+}
+
+.gray{
+background:#e8eef4;
+color:#173b5b;
+}
+
+.tabs{
+display:flex;
+gap:7px;
+overflow:auto;
+margin-bottom:15px;
+}
+
+.tabs button{
+white-space:nowrap;
+background:#dfeaf3;
+color:#173b5b;
+}
+
+.tabs button.active{
+background:#0874c9;
+color:white;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:18px;
+margin-bottom:15px;
+box-shadow:0 3px 15px #1235 10%;
+}
+
+.card h2{
+margin-top:0;
+color:#0a4d7b;
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+.metric{
+background:#edf6fc;
+border-radius:13px;
+padding:17px;
+}
+
+.metric span{
+font-size:13px;
+color:#607386;
+}
+
+.metric strong{
+display:block;
+font-size:20px;
+margin-top:8px;
+color:#075b91;
+}
+
+.table-container{
+overflow:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:750px;
+}
+
+th,
+td{
+padding:10px;
+border-bottom:1px solid #e5ebf0;
+text-align:right;
+}
+
+th{
+background:#eef4f8;
+color:#173b5b;
+}
+
+td input,
+td select{
+width:100%;
+padding:7px;
+border:1px solid #d5dee6;
+border-radius:6px;
+}
+
+.good{
+color:#07804e;
+font-weight:bold;
+}
+
+.warning{
+color:#bd7800;
+font-weight:bold;
+}
+
+.bad{
+color:#c0392b;
+font-weight:bold;
+}
+
+.statement{
+max-width:900px;
+margin:auto;
+}
+
+.statement table{
+min-width:500px;
+}
+
+.total{
+font-weight:bold;
+background:#eef5f9;
+}
+
+.notice{
+padding:13px;
+border-radius:10px;
+background:#fff7d9;
+border-right:4px solid #d59b00;
+margin-top:12px;
+}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:12px;
+}
+
+@media(max-width:750px){
+
+.header{
+padding:14px;
+}
+
+.header h1{
+font-size:17px;
+}
+
+.container{
+padding:9px;
+}
+
+.metrics{
+grid-template-columns:1fr 1fr;
+}
+
+.toolbar{
+display:block;
+}
+
+.toolbar label{
+display:block;
+margin-bottom:9px;
+}
+
+.toolbar input{
+width:100%;
+margin:4px 0;
+}
+
+.toolbar button{
+margin:3px;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+<h1>
+دانشیار | اپلیکیشن حسابداری
+</h1>
+
+<a href="index.html">
+بازگشت به سایت
+</a>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- تنظیمات شرکت -->
+
+<section class="toolbar">
+
+<label>
+نام شرکت
+<input
+id="companyName"
+value="ققنوس"
+onchange="updateCompany()">
+</label>
+
+<label>
+سال مالی
+<input
+id="financialYear"
+value="1405"
+onchange="updateCompany()">
+</label>
+
+<button
+class="primary"
+onclick="addTransaction()">
++ ثبت تراکنش
+</button>
+
+<button
+class="green"
+onclick="recalculate()">
+محاسبه مجدد
+</button>
+
+<button
+class="gray"
+onclick="exportExcel()">
+خروجی Excel
+</button>
+
+</section>
+
+
+<!-- منوی بخش ها -->
+
+<nav class="tabs">
+
+<button
+class="active"
+onclick="openPage('dashboard',this)">
+داشبورد
+</button>
+
+<button
+onclick="openPage('raw',this)">
+داده‌های خام
+</button>
+
+<button
+onclick="openPage('income',this)">
+صورت سود و زیان
+</button>
+
+<button
+onclick="openPage('balance',this)">
+ترازنامه
+</button>
+
+<button
+onclick="openPage('cash',this)">
+جریان وجوه نقد
+</button>
+
+
+<button
+onclick="openPage('equity',this)">
+حقوق مالکانه
+</button>
+
+<button
+onclick="openPage('ratios',this)">
+نسبت‌های مالی
+</button>
+
+<button
+onclick="openPage('checks',this)">
+کنترل مغایرت
+</button>
+
+</nav>
+
+
+<!-- داشبورد -->
+
+<section
+id="dashboard"
+class="page active">
+
+<div class="card">
+
+<h2>
+داشبورد مالی شرکت
+<span id="dashboardCompany"></span>
+</h2>
+
+<div
+class="metrics"
+id="metrics">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+وضعیت سازگاری صورت‌های مالی
+</h2>
+
+<div id="systemStatus">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+درصد تغییرات
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+شاخص
+</th>
+
+<th>
+دوره جاری
+</th>
+
+<th>
+دوره قبل
+</th>
+
+<th>
+درصد تغییر
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="changes">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- داده خام -->
+
+<section
+id="raw"
+class="page">
+
+<div class="card">
+
+<h2>
+داده‌های خام و تراکنش‌ها
+</h2>
+
+<div class="actions">
+
+<button
+class="primary"
+onclick="addTransaction()">
+افزودن تراکنش
+</button>
+
+<button
+class="green"
+onclick="recalculate()">
+محاسبه مجدد
+</button>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+تاریخ
+</th>
+
+<th>
+شرح
+</th>
+
+<th>
+حساب
+</th>
+
+<th>
+نوع حساب
+</th>
+
+<th>
+بدهکار
+</th>
+
+<th>
+بستانکار
+</th>
+
+<th>
+وجه نقد
+</th>
+
+<th>
+طبقه جریان نقدی
+</th>
+
+<th>
+حذف
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="rawBody">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- سود و زیان -->
+
+<section
+id="income"
+class="page">
+
+<div class="card statement">
+
+<h2>
+صورت سود و زیان
+</h2>
+
+<div id="incomeStatement">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ترازنامه -->
+
+<section
+id="balance"
+class="page">
+
+<div class="card statement">
+
+<h2>
+ترازنامه
+</h2>
+
+<div id="balanceSheet">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- جریان وجوه نقد -->
+
+<section
+id="cash"
+class="page">
+
+<div class="card statement">
+
+<h2>
+صورت جریان وجوه نقد
+</h2>
+
+<div id="cashFlow">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- حقوق مالکانه -->
+
+<section
+id="equity"
+class="page">
+
+<div class="card statement">
+
+<h2>
+صورت تغییرات حقوق مالکانه
+</h2>
+
+<div id="equityStatement">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- نسبت ها -->
+
+<section
+id="ratios"
+class="page">
+
+<div class="card">
+
+<h2>
+نسبت‌های مالی و تحلیل نقدینگی
+</h2>
+
+<div id="ratioAnalysis">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- کنترل -->
+
+<section
+id="checks"
+class="page">
+
+<div class="card">
+
+<h2>
+کنترل سازگاری و مغایرت
+</h2>
+
+<div id="checksResult">
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+/* =========================
+   حساب ها
+========================= */
+
+const accounts={
+
+"بانک":{
+type:"دارایی",
+group:"دارایی جاری"
+},
+
+"صندوق":{
+type:"دارایی",
+group:"دارایی جاری"
+},
+
+"حسابهای دریافتنی":{
+type:"دارایی",
+group:"دارایی جاری"
+},
+
+"موجودی کالا":{
+type:"دارایی",
+group:"دارایی جاری"
+},
+
+"تجهیزات":{
+type:"دارایی",
+group:"دارایی غیرجاری"
+},
+
+"حسابهای پرداختنی":{
+type:"بدهی",
+group:"بدهی جاری"
+},
+
+"وام پرداختنی":{
+type:"بدهی",
+group:"بدهی غیرجاری"
+},
+
+"سرمایه":{
+type:"حقوق مالکانه",
+group:"حقوق مالکانه"
+},
+
+"فروش":{
+type:"درآمد",
+group:"درآمد"
+},
+
+"بهای تمام شده":{
+type:"هزینه",
+group:"بهای تمام شده"
+},
+
+"هزینه حقوق":{
+type:"هزینه",
+group:"هزینه عملیاتی"
+},
+
+"هزینه اداری":{
+type:"هزینه",
+group:"هزینه عملیاتی"
+},
+
+"هزینه استهلاک":{
+type:"هزینه",
+group:"هزینه عملیاتی"
+},
+
+"سایر درآمدها":{
+type:"درآمد",
+group:"سایر درآمدها"
+}
+
+};
+
+
+/* =========================
+   تراکنش های نمونه
+========================= */
+
+let transactions=[
+
+{
+date:"1405/01/01",
+desc:"سرمایه گذاری اولیه",
+account:"بانک",
+debit:500000000,
+credit:0,
+cash:"بله",
+cf:"تأمین مالی"
+},
+
+{
+date:"1405/01/01",
+desc:"ثبت سرمایه",
+account:"سرمایه",
+debit:0,
+credit:500000000,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/02",
+desc:"خرید تجهیزات نقدی",
+account:"تجهیزات",
+debit:120000000,
+credit:0,
+cash:"بله",
+cf:"سرمایه گذاری"
+},
+
+{
+date:"1405/01/02",
+desc:"پرداخت تجهیزات",
+account:"بانک",
+debit:0,
+credit:120000000,
+cash:"بله",
+cf:"سرمایه گذاری"
+},
+
+{
+date:"1405/01/05",
+desc:"خرید کالا نسیه",
+account:"موجودی کالا",
+debit:180000000,
+credit:0,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/05",
+desc:"ثبت بدهی خرید",
+account:"حسابهای پرداختنی",
+debit:0,
+credit:180000000,
+cash:"خیر",
+cf:""
+},
+
+
+{
+date:"1405/01/10",
+desc:"فروش کالا",
+account:"بانک",
+debit:320000000,
+credit:0,
+cash:"بله",
+cf:"عملیاتی"
+},
+
+{
+date:"1405/01/10",
+desc:"ثبت فروش",
+account:"فروش",
+debit:0,
+credit:320000000,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/10",
+desc:"ثبت بهای تمام شده",
+account:"بهای تمام شده",
+debit:110000000,
+credit:0,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/10",
+desc:"کاهش موجودی",
+account:"موجودی کالا",
+debit:0,
+credit:110000000,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/20",
+desc:"پرداخت به تامین کننده",
+account:"بانک",
+debit:0,
+credit:90000000,
+cash:"بله",
+cf:"عملیاتی"
+},
+
+{
+date:"1405/01/20",
+desc:"کاهش بدهی",
+account:"حسابهای پرداختنی",
+debit:90000000,
+credit:0,
+cash:"خیر",
+cf:""
+},
+
+{
+date:"1405/01/25",
+desc:"پرداخت حقوق",
+account:"هزینه حقوق",
+debit:30000000,
+credit:0,
+cash:"خیر",
+cf:"عملیاتی"
+},
+
+{
+date:"1405/01/25",
+desc:"پرداخت حقوق از بانک",
+account:"بانک",
+debit:0,
+credit:30000000,
+cash:"بله",
+cf:"عملیاتی"
+},
+
+{
+date:"1405/01/30",
+desc:"دریافت وام",
+account:"بانک",
+debit:150000000,
+credit:0,
+cash:"بله",
+cf:"تأمین مالی"
+},
+
+{
+date:"1405/01/30",
+desc:"ثبت وام",
+account:"وام پرداختنی",
+debit:0,
+credit:150000000,
+cash:"خیر",
+cf:""
+}
+
+];
+
+
+/* =========================
+   ابزارها
+========================= */
+
+function money(number){
+
+return Number(number || 0)
+.toLocaleString("fa-IR");
+
+}
+
+
+function percent(number){
+
+return (
+Number(number || 0)
+.toFixed(1)
++"٪"
+);
+
+}
+
+
+/* =========================
+   محاسبات
+========================= */
+
+function calculate(){
+
+let ledger={};
+
+Object.keys(accounts).forEach(function(account){
+
+ledger[account]={
+debit:0,
+credit:0,
+type:accounts[account].type,
+group:accounts[account].group
+};
+
+});
+
+
+transactions.forEach(function(t){
+
+if(!ledger[t.account]){
+
+ledger[t.account]={
+debit:0,
+credit:0,
+type:"نامشخص",
+group:""
+};
+
+}
+
+ledger[t.account].debit += Number(t.debit)||0;
+
+ledger[t.account].credit += Number(t.credit)||0;
+
+});
+
+
+let sales=
+(ledger["فروش"]?.credit||0)
+-
+(ledger["فروش"]?.debit||0);
+
+
+let cogs=
+(ledger["بهای تمام شده"]?.debit||0)
+-
+(ledger["بهای تمام شده"]?.credit||0);
+
+
+let expenses=0;
+
+[
+"هزینه حقوق",
+"هزینه اداری",
+"هزینه استهلاک"
+].forEach(function(account){
+
+expenses +=
+(ledger[account]?.debit||0)
+-
+(ledger[account]?.credit||0);
+
+});
+
+
+let otherIncome=
+(ledger["سایر درآمدها"]?.credit||0)
+-
+(ledger["سایر درآمدها"]?.debit||0);
+
+
+let grossProfit=
+sales-cogs;
+
+
+let netProfit=
+grossProfit-expenses+otherIncome;
+
+
+/* وجه نقد */
+
+let cash=0;
+
+transactions.forEach(function(t){
+
+if(
+t.account==="بانک" ||
+t.account==="صندوق"
+){
+
+cash +=
+(Number(t.debit)||0)
+-
+(Number(t.credit)||0);
+
+}
+
+});
+
+
+/* دارایی ها */
+
+let assets=0;
+
+Object.entries(ledger).forEach(function([name,item]){
+
+if(item.type==="دارایی"){
+
+assets +=
+item.debit-item.credit;
+
+}
+
+});
+
+
+/* بدهی */
+
+let liabilities=0;
+
+Object.entries(ledger).forEach(function([name,item]){
+
+if(item.type==="بدهی"){
+
+liabilities +=
+item.credit-item.debit;
+
+}
+
+});
+
+
+/* حقوق مالکانه */
+
+let equity=0;
+
+Object.entries(ledger).forEach(function([name,item]){
+
+if(item.type==="حقوق مالکانه"){
+
+equity +=
+item.credit-item.debit;
+
+}
+
+});
+
+equity += netProfit;
+
+
+/* دارایی جاری */
+
+let currentAssets=0;
+
+[
+"بانک",
+"صندوق",
+"حسابهای دریافتنی",
+"موجودی کالا"
+].forEach(function(account){
+
+if(ledger[account]){
+
+currentAssets +=
+ledger[account].debit-
+ledger[account].credit;
+
+}
+
+});
+
+
+/* بدهی جاری */
+
+let currentLiabilities=0;
+
+if(ledger["حسابهای پرداختنی"]){
+
+currentLiabilities=
+ledger["حسابهای پرداختنی"].credit-
+ledger["حسابهای پرداختنی"].debit;
+
+}
+
+
+/* موجودی */
+
+let inventory=0;
+
+if(ledger["موجودی کالا"]){
+
+inventory=
+ledger["موجودی کالا"].debit-
+ledger["موجودی کالا"].credit;
+
+}
+
+
+let quickAssets=
+currentAssets-inventory;
+
+
+/* جریان نقد */
+
+let operating=0;
+
+let investing=0;
+
+let financing=0;
+
+
+transactions.forEach(function(t){
+
+if(t.cash!=="بله")
+return;
+
+let amount=
+(Number(t.debit)||0)
+-
+(Number(t.credit)||0);
+
+if(t.cf==="عملیاتی")
+operating+=amount;
+
+if(t.cf==="سرمایه گذاری")
+investing+=amount;
+
+if(t.cf==="تأمین مالی")
+financing+=amount;
+
+});
+
+
+return{
+
+Davoud Fakari, [12/18/2026 3:26 PM]
+ledger,
+sales,
+cogs,
+expenses,
+otherIncome,
+grossProfit,
+netProfit,
+cash,
+assets,
+liabilities,
+equity,
+currentAssets,
+currentLiabilities,
+inventory,
+quickAssets,
+operating,
+investing,
+financing,
+cashChange:
+operating+investing+financing
+
+};
+
+}
+
+
+/* =========================
+   نمایش داده خام
+========================= */
+
+function renderRaw(){
+
+let html="";
+
+transactions.forEach(function(t,index){
+
+html += 
+
+<tr>
+
+<td>
+<input
+value="${t.date}"
+onchange="changeTransaction(${index},'date',this.value)">
+</td>
+
+<td>
+<input
+value="${t.desc}"
+onchange="changeTransaction(${index},'desc',this.value)">
+</td>
+
+<td>
+
+<select
+onchange="changeTransaction(${index},'account',this.value)">
+
+${Object.keys(accounts)
+.map(function(a){
+
+return 
+<option
+${a===t.account?"selected":""}>
+${a}
+</option>
+;
+
+}).join("")}
+
+</select>
+
+</td>
+
+<td>
+${accounts[t.account]?.type||""}
+</td>
+
+<td>
+
+<input
+type="number"
+value="${t.debit}"
+onchange="changeTransaction(${index},'debit',this.value)">
+
+</td>
+
+<td>
+
+<input
+type="number"
+value="${t.credit}"
+onchange="changeTransaction(${index},'credit',this.value)">
+
+</td>
+
+<td>
+
+<select
+onchange="changeTransaction(${index},'cash',this.value)">
+
+<option ${t.cash==="بله"?"selected":""}>
+بله
+</option>
+
+<option ${t.cash==="خیر"?"selected":""}>
+خیر
+</option>
+
+</select>
+
+</td>
+
+<td>
+
+<select
+onchange="changeTransaction(${index},'cf',this.value)">
+
+<option ${t.cf==="عملیاتی"?"selected":""}>
+عملیاتی
+</option>
+
+<option ${t.cf==="سرمایه گذاری"?"selected":""}>
+سرمایه گذاری
+</option>
+
+<option ${t.cf==="تأمین مالی"?"selected":""}>
+تأمین مالی
+</option>
+
+</select>
+
+</td>
+
+<td>
+
+<button
+class="red"
+onclick="deleteTransaction(${index})">
+
+حذف
+
+</button>
+
+</td>
+
+</tr>
+
+;
+
+});
+
+
+document.getElementById("rawBody").innerHTML=html;
+
+}
+
+
+/* =========================
+   تغییر تراکنش
+========================= */
+
+function changeTransaction(index,key,value){
+
+if(
+key==="debit" ||
+key==="credit"
+){
+
+value=Number(value)||0;
+
+}
+
+transactions[index][key]=value;
+
+}
+
+
+/* =========================
+   حذف تراکنش
+========================= */
+
+function deleteTransaction(index){
+
+transactions.splice(index,1);
+
+renderAll();
+
+}
+
+
+/* =========================
+   اضافه کردن
+========================= */
+
+function addTransaction(){
+
+transactions.push({
+
+date:
+document.getElementById("financialYear").value,
+
+desc:"تراکنش جدید",
+
+account:"بانک",
+
+debit:0,
+
+credit:0,
+
+cash:"بله",
+
+cf:"عملیاتی"
+
+});
+
+renderAll();
+
+openPageById("raw");
+
+}
+
+
+/* =========================
+   سود و زیان
+========================= */
+
+function renderIncome(){
+
+let c=calculate();
+
+document.getElementById("incomeStatement").innerHTML=
+
+<table>
+
+<tr>
+<th>شرح</th>
+<th>مبلغ</th>
+</tr>
+
+<tr>
+<td>فروش</td>
+<td>${money(c.sales)}</td>
+</tr>
+
+<tr>
+<td>بهای تمام شده</td>
+<td>(${money(c.cogs)})</td>
+</tr>
+
+<tr class="total">
+<td>سود ناخالص</td>
+<td>${money(c.grossProfit)}</td>
+</tr>
+
+<tr>
+<td>هزینه های عملیاتی</td>
+<td>(${money(c.expenses)})</td>
+</tr>
+
+<tr>
+<td>سایر درآمدها</td>
+<td>${money(c.otherIncome)}</td>
+</tr>
+
+<tr class="total">
+<td>سود خالص</td>
+<td>${money(c.netProfit)}</td>
+</tr>
+
+</table>
+
+;
+
+}
+
+
+/* =========================
+   ترازنامه
+========================= */
+
+function renderBalance(){
+
+let c=calculate();
+
+let balanceDifference=
+c.assets-
+(c.liabilities+c.equity);
+
+
+document.getElementById("balanceSheet").innerHTML=`
+
+<table>
+
+<tr>
+
+<th>
+دارایی ها
+</th>
+
+<th>
+مبلغ
+</th>
+
+<th>
+بدهی و حقوق مالکانه
+</th>
+
+<th>
+مبلغ
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+دارایی های جاری
+</td>
+
+<td>
+${money(c.currentAssets)}
+</td>
+
+<td>
+بدهی های جاری
+</td>
+
+<td>
+${money(c.currentLiabilities)}
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+دارایی های غیرجاری
+</td>
+
+<td>
+${money(c.assets-c.currentAssets)}
+</td>
+
+<td>
+بدهی های غیرجاری
+</td>
+
+<td>
+${money(c.liabilities-c.currentLiabilities)}
+</td>
+
+</tr>
+
+<tr class="total">
+
+<td>
+جمع دارایی ها
+</td>
+
+<td>
+${money(c.assets)}
+</td>
+
+<td>
+حقوق مالکانه
+</td>
+
+<td>
+${money(c.equity)}
+</td>
+
+</tr>
+
+<tr class="total">
+
+<td></td>
+
+<td></td>
+
+<td>
+جمع بدهی و حقوق مالکانه
+</td>
+
+<td>
+${money(c.liabilities+c.equity)}
+</td>
+
+</tr>
+
+</table>
+
+<div class="notice">
+
+اختلاف معادله حسابداری:
+
+
+<b>
+${money(balanceDifference)}
+</b>
+
+</div>
+
+;
+
+}
+
+
+/* =========================
+   جریان وجوه نقد
+========================= */
+
+function renderCash(){
+
+let c=calculate();
+
+document.getElementById("cashFlow").innerHTML=
+
+<table>
+
+<tr>
+<th>طبقه جریان نقدی</th>
+<th>مبلغ</th>
+</tr>
+
+<tr>
+<td>جریان های عملیاتی</td>
+<td>${money(c.operating)}</td>
+</tr>
+
+<tr>
+<td>جریان های سرمایه گذاری</td>
+<td>${money(c.investing)}</td>
+</tr>
+
+<tr>
+<td>جریان های تأمین مالی</td>
+<td>${money(c.financing)}</td>
+</tr>
+
+<tr class="total">
+
+<td>
+خالص تغییر وجه نقد
+</td>
+
+<td>
+${money(c.cashChange)}
+</td>
+
+</tr>
+
+</table>
+
+;
+
+}
+
+
+/* =========================
+   حقوق مالکانه
+========================= */
+
+function renderEquity(){
+
+let c=calculate();
+
+let initialCapital=
+(c.ledger["سرمایه"]?.credit||0)
+-
+(c.ledger["سرمایه"]?.debit||0);
+
+
+document.getElementById("equityStatement").innerHTML=
+
+<table>
+
+<tr>
+<th>شرح</th>
+<th>مبلغ</th>
+</tr>
+
+<tr>
+<td>سرمایه ثبت شده</td>
+<td>${money(initialCapital)}</td>
+</tr>
+
+<tr>
+<td>سود خالص دوره</td>
+<td>${money(c.netProfit)}</td>
+</tr>
+
+<tr class="total">
+<td>حقوق مالکانه پایان دوره</td>
+<td>${money(c.equity)}</td>
+</tr>
+
+</table>
+
+;
+
+}
+
+
+/* =========================
+   نسبت ها
+========================= */
+
+function renderRatios(){
+
+let c=calculate();
+
+let currentRatio=
+c.currentLiabilities
+?
+c.currentAssets/c.currentLiabilities
+:
+0;
+
+let quickRatio=
+c.currentLiabilities
+?
+c.quickAssets/c.currentLiabilities
+:
+0;
+
+let profitMargin=
+c.sales
+?
+c.netProfit/c.sales
+:
+0;
+
+let roa=
+c.assets
+?
+c.netProfit/c.assets
+:
+0;
+
+let roe=
+c.equity
+?
+c.netProfit/c.equity
+:
+0;
+
+let workingCapital=
+c.currentAssets-
+c.currentLiabilities;
+
+
+document.getElementById("ratioAnalysis").innerHTML=
+
+<table>
+
+<tr>
+
+<th>
+شاخص
+</th>
+
+<th>
+مقدار
+</th>
+
+<th>
+تحلیل
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+نسبت جاری
+</td>
+
+<td>
+${currentRatio.toFixed(2)}
+</td>
+
+<td class="${currentRatio>=1.5?"good":"warning"}">
+
+${currentRatio>=1.5?
+"مناسب":
+"نیازمند بررسی"}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+نسبت آنی
+</td>
+
+<td>
+${quickRatio.toFixed(2)}
+</td>
+
+<td class="${quickRatio>=1?"good":"warning"}">
+
+${quickRatio>=1?
+"مناسب":
+"نیازمند بررسی"}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+حاشیه سود خالص
+</td>
+
+<td>
+${percent(profitMargin)}
+</td>
+
+<td>
+سود خالص / فروش
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+بازده دارایی
+</td>
+
+<td>
+${percent(roa)}
+</td>
+
+<td>
+سود خالص / دارایی
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+بازده حقوق مالکانه
+</td>
+
+<td>
+${percent(roe)}
+</td>
+
+<td>
+سود خالص / حقوق مالکانه
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+سرمایه در گردش
+</td>
+
+<td>
+${money(workingCapital)}
+</td>
+
+<td>
+دارایی جاری - بدهی جاری
+</td>
+
+</tr>
+
+</table>
+
+;
+
+}
+
+
+/* =========================
+   کنترل مغایرت
+========================= */
+
+function renderChecks(){
+
+let c=calculate();
+
+let totalDebit=0;
+
+let totalCredit=0;
+
+
+transactions.forEach(function(t){
+
+totalDebit +=
+Number(t.debit)||0;
+
+totalCredit +=
+Number(t.credit)||0;
+
+});
+
+
+let trialDifference=
+totalDebit-totalCredit;
+
+
+let accountingDifference=
+c.assets-
+(c.liabilities+c.equity);
+
+
+let cashDifference=
+c.cash-c.cashChange;
+
+
+let result="";
+
+
+if(trialDifference===0){
+
+result+=
+
+<p class="good">
+✓ جمع بدهکار و بستانکار برابر است.
+</p>
+
+;
+
+}else{
+
+result+=
+
+<p class="bad">
+
+⚠ مغایرت تراز آزمایشی:
+
+${money(trialDifference)}
+
+</p>
+
+;
+
+}
+
+
+if(Math.abs(accountingDifference)<1){
+
+result+=
+
+<p class="good">
+✓ معادله حسابداری متوازن است.
+</p>
+
+;
+
+}else{
+
+result+=
+
+<p class="bad">
+
+⚠ مغایرت معادله حسابداری:
+
+${money(accountingDifference)}
+
+</p>
+
+;
+
+}
+
+
+result+=
+
+<p>
+
+جریان نقد محاسبه شده:
+
+<b>
+${money(c.cashChange)}
+</b>
+
+</p>
+
+<p>
+
+وجه نقد حساب های بانک و صندوق:
+
+<b>
+${money(c.cash)}
+</b>
+
+</p>
+
+`;
+
+
+document.getElementById("checksResult").innerHTML=result;
+
+}
+
+
+/* =========================
+   داشبورد
+========================= */
+
+function renderDashboard(){
+
+let c=calculate();
+
+documen
 
 </body>
 
